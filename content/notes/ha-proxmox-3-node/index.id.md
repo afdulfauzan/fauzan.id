@@ -166,5 +166,3 @@ ha-manager crm-command node-maintenance disable pve2
 ```
 
 Tanpa maintenance mode, VM HA di node yang di-reboot ikut mati, lalu nyala lagi di node yang sama. Supaya VM selalu dipindah dulu, ganti shutdown policy ke Migrate di Datacenter → Options → HA Settings.
-
-Screenshot web UI diambil dari [dokumentasi Proxmox VE](https://pve.proxmox.com/pve-docs/), © Proxmox Server Solutions GmbH, lisensi [GFDL 1.3](https://www.gnu.org/licenses/fdl-1.3.html), lalu dipotong dan diubah ke hitam putih.

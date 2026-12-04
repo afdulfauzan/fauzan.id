@@ -167,5 +167,3 @@ ha-manager crm-command node-maintenance disable pve2
 ```
 
 Without maintenance mode, the HA VMs on a rebooting node go down and start again on the same node. To have VMs moved away first, set the shutdown policy to Migrate under Datacenter → Options → HA Settings.
-
-Web UI screenshots are from the [Proxmox VE documentation](https://pve.proxmox.com/pve-docs/), © Proxmox Server Solutions GmbH, under the [GFDL 1.3](https://www.gnu.org/licenses/fdl-1.3.html), cropped and converted to black and white.
