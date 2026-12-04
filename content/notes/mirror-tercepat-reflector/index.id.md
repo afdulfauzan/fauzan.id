@@ -58,7 +58,7 @@ Reflector mencatat 7 server di Indonesia. Waktu saya coba `--country Indonesia -
 
 Reflector punya `reflector.timer` yang jalan seminggu sekali dengan opsi dari `/etc/xdg/reflector/reflector.conf`. Bawaannya memilih 5 mirror HTTPS terbaru dan mengurutkannya berdasarkan waktu sinkron (`--sort age`), bukan kecepatan. Supaya sama dengan perintah di atas, ganti isinya jadi:
 
-```
+```text
 --save /etc/pacman.d/mirrorlist
 --protocol https
 --latest 10
