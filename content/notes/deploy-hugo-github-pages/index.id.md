@@ -1,21 +1,21 @@
 ---
-title: "Deploy Hugo ke GitHub Pages dengan GitHub Actions"
+title: "Cara Deploy Hugo ke GitHub Pages Pakai GitHub Actions"
 date: 2026-12-05T05:00:00+07:00
-description: "Cara online-kan situs Hugo di GitHub Pages secara gratis. Setiap git push, GitHub Actions build dan deploy otomatis."
+description: "Bikin situs Hugo online gratis di GitHub Pages. Tiap git push, GitHub Actions yang build dan deploy, kamu tinggal nulis."
 tags: ["hugo", "github", "panduan"]
 cover: "cover.png"
 ---
 
-GitHub Pages bisa meng-host situs statis secara gratis, dan hasil build Hugo memang situs statis. Tinggal build-nya yang perlu diatur. Di panduan ini GitHub Actions yang menjalankan `hugo build` setiap kali kamu push ke branch `main`, lalu meng-upload hasilnya ke GitHub Pages. Blog ini juga di-deploy dengan cara yang sama.
+GitHub Pages bisa nampung situs statis gratis, jadi nggak perlu bayar hosting. Hugo emang bikin situs statis. Sisanya tinggal urusan build, dan itu bisa diserahin ke GitHub Actions. Jadi tiap kamu push ke branch `main`, GitHub yang jalanin `hugo build` terus upload hasilnya. Kamu nggak perlu build manual lagi. Blog ini juga di-deploy pakai cara yang sama.
 
 ![Alur deploy: git push ke branch main, GitHub Actions menjalankan hugo build, folder public di-upload, lalu situs live di username.github.io](alur.png "Dari git push sampai situs live.")
 
-## Yang perlu disiapkan
+## Yang perlu disiapin
 
-- Akun GitHub. Untuk akun gratis, repo-nya harus public supaya bisa memakai GitHub Pages.
-- Git dan Hugo terpasang di komputer. Cek dengan `git --version` dan `hugo version`.
+- Akun GitHub. Kalau pakai akun gratis, repo-nya harus public biar bisa pakai GitHub Pages.
+- Git dan Hugo udah ke-install. Cek pakai `git --version` sama `hugo version`.
 
-## 1. Buat project Hugo
+## 1. Bikin project Hugo
 
 ```bash
 hugo new project blogku
@@ -25,17 +25,17 @@ git submodule add https://github.com/theNewDynamic/gohugo-theme-ananke.git theme
 echo "theme = 'ananke'" >> hugo.toml
 ```
 
-Contoh ini pakai tema Ananke. Tema dipasang sebagai git submodule supaya GitHub Actions bisa ikut mengambilnya saat build. Di tutorial lama perintahnya `hugo new site`, dan itu masih bisa dipakai.
+Contoh ini pakai tema Ananke. Temanya dipasang sebagai git submodule supaya GitHub Actions bisa ikut ngambil pas build. Kalau nemu tutorial lama yang pakai `hugo new site`, itu juga masih jalan.
 
-Buat tulisan pertama:
+Bikin postingan pertama:
 
 ```bash
 hugo new content posts/halo.md
 ```
 
-File baru berstatus draft (`draft = true`). Ganti jadi `draft = false`, karena draft tidak ikut di-build saat deploy.
+File barunya masih draft (`draft = true`). Ganti jadi `draft = false`, soalnya draft nggak ikut ke-build pas deploy.
 
-Cek tampilannya di komputer sendiri:
+Cek dulu tampilannya di laptop:
 
 ```bash
 hugo server
@@ -43,9 +43,9 @@ hugo server
 
 ![Terminal menjalankan hugo server: 11 halaman di-build dalam 71 ms, web server tersedia di http://localhost:1313/](hugo-server.png "Buka alamat yang muncul di baris terakhir.")
 
-Buka http://localhost:1313. Tekan Ctrl+C kalau sudah selesai.
+Buka http://localhost:1313. Kalau udah puas, tekan Ctrl+C.
 
-Terakhir, buat file `.gitignore` supaya hasil build tidak ikut di-commit:
+Terakhir, bikin file `.gitignore` biar hasil build nggak ikut ke-commit:
 
 ```text
 public/
@@ -53,16 +53,16 @@ resources/_gen/
 .hugo_build.lock
 ```
 
-## 2. Buat repo di GitHub dan push
+## 2. Bikin repo di GitHub terus push
 
-Buat repo baru di [github.com/new](https://github.com/new). Jangan centang README atau .gitignore, supaya push pertama tidak bentrok.
+Bikin repo baru di [github.com/new](https://github.com/new). Jangan centang README atau .gitignore, biar push pertama nggak bentrok.
 
-Nama repo menentukan alamat situs:
+Nama repo nentuin alamat situsnya:
 
-- Repo bernama `username.github.io` tampil di `https://username.github.io/`.
+- Repo `username.github.io` bakal tampil di `https://username.github.io/`.
 - Nama lain, misalnya `blogku`, tampil di `https://username.github.io/blogku/`.
 
-Ganti `username` dengan username GitHub kamu, lalu push:
+Ganti `username` pakai username GitHub kamu, lalu push:
 
 ```bash
 git add .
@@ -73,13 +73,13 @@ git push -u origin main
 
 ## 3. Ganti sumber GitHub Pages
 
-Di repo, buka **Settings** → **Pages**. Di bagian **Build and deployment**, ganti **Source** jadi **GitHub Actions**. Pilihan ini langsung tersimpan, tidak ada tombol Save.
+Di repo, buka **Settings** → **Pages**. Di bagian **Build and deployment**, ganti **Source** jadi **GitHub Actions**. Langsung kesimpen, nggak ada tombol Save.
 
 ![Ilustrasi halaman Settings → Pages: Source diganti dari Deploy from a branch ke GitHub Actions](pages-source.png "Ilustrasi menu Source di Settings → Pages.")
 
-## 4. Tambahkan workflow
+## 4. Tambahin workflow
 
-Buat file `.github/workflows/hugo.yml`:
+Bikin file `.github/workflows/hugo.yml`:
 
 ```yaml
 name: Deploy Hugo ke GitHub Pages
@@ -142,13 +142,13 @@ jobs:
         uses: actions/deploy-pages@v5
 ```
 
-Workflow ini punya dua job. `build` mengambil kode beserta submodule tema, memasang Hugo, menjalankan `hugo build`, lalu meng-upload folder `public`. `deploy` memindahkan hasilnya ke GitHub Pages.
+Isinya dua job. `build` ngambil kode plus submodule tema, install Hugo, jalanin `hugo build`, terus upload folder `public`. `deploy` mindahin hasilnya ke GitHub Pages.
 
-`baseURL` di `hugo.toml` tidak perlu diubah. Workflow mengisinya sendiri lewat `--baseURL`, dari alamat yang diberikan `configure-pages`. Karena itu link dan CSS tetap benar walaupun situsnya ada di subfolder seperti `/blogku/`.
+`baseURL` di `hugo.toml` nggak usah diubah. Workflow ngisi sendiri lewat `--baseURL`, pakai alamat dari `configure-pages`. Makanya link dan CSS tetap aman walaupun situsnya ada di subfolder kayak `/blogku/`.
 
-Ganti `HUGO_VERSION` kalau ada versi baru di [halaman rilis Hugo](https://github.com/gohugoio/hugo/releases). Kalau temamu butuh Dart Sass atau Node.js, pakai workflow lengkap dari [dokumentasi Hugo](https://gohugo.io/host-and-deploy/host-on-github-pages/).
+Kalau Hugo rilis versi baru, ganti `HUGO_VERSION` sesuai [halaman rilis Hugo](https://github.com/gohugoio/hugo/releases). Kalau temamu butuh Dart Sass atau Node.js, pakai workflow lengkap dari [dokumentasi Hugo](https://gohugo.io/host-and-deploy/host-on-github-pages/).
 
-## 5. Push dan cek hasilnya
+## 5. Push, terus cek hasilnya
 
 ```bash
 git add .github/workflows/hugo.yml
@@ -156,24 +156,24 @@ git commit -m "Tambah workflow deploy"
 git push
 ```
 
-Buka tab **Actions** di repo. Workflow langsung jalan: `build` dulu, lalu `deploy`. Kalau keduanya sudah centang hijau, klik run-nya. Link situs ada di kotak `deploy`.
+Buka tab **Actions** di repo. Workflow-nya langsung jalan: `build` dulu, baru `deploy`. Kalau dua-duanya udah centang hijau, klik run-nya. Link situsnya ada di kotak `deploy`.
 
 ![Ilustrasi run GitHub Actions yang berhasil: job build dan deploy centang, dengan link https://username.github.io/blogku/](actions-run.png "Ilustrasi run yang berhasil di tab Actions.")
 
-Mulai sekarang, setiap push ke `main` otomatis build dan deploy ulang. Untuk deploy ulang tanpa ada perubahan, buka **Actions** → **Deploy Hugo ke GitHub Pages** → **Run workflow**.
+Mulai sekarang, tiap push ke `main` situsnya auto build dan deploy ulang. Kalau mau deploy ulang tanpa ngubah apa-apa, buka **Actions** → **Deploy Hugo ke GitHub Pages** → **Run workflow**.
 
 ## Pakai domain sendiri
 
-Isi domainnya di **Settings** → **Pages** → **Custom domain**, lalu atur DNS di tempat kamu membeli domain:
+Kalau udah punya domain, isi di **Settings** → **Pages** → **Custom domain**, terus atur DNS di tempat kamu beli domain:
 
-- Subdomain seperti `blog.domainkamu.com`: buat record `CNAME` ke `username.github.io`.
-- Domain utama seperti `domainkamu.com`: buat empat record `A` ke `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, dan `185.199.111.153`.
+- Subdomain kayak `blog.domainkamu.com`: bikin record `CNAME` ke `username.github.io`.
+- Domain utama kayak `domainkamu.com`: bikin empat record `A` ke `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, dan `185.199.111.153`.
 
-Tunggu sampai DNS aktif dan sertifikatnya jadi, lalu centang **Enforce HTTPS**. Jalankan ulang workflow supaya link di situs ikut pindah ke domain baru. Panduan lengkapnya ada di [dokumentasi GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+Tunggu DNS-nya aktif dan sertifikatnya jadi, lalu centang **Enforce HTTPS**. Jalanin ulang workflow biar link di situs ikut pindah ke domain baru. Panduan lengkapnya ada di [dokumentasi GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
-## Kalau ada masalah
+## Kalau ada yang error
 
-- Situs tampil tanpa CSS atau link-nya mengarah ke alamat yang salah: pastikan perintah build memakai `--baseURL` seperti di workflow di atas.
-- Halaman 404: cek **Source** di Settings → Pages sudah **GitHub Actions**, dan run terakhir di tab Actions hijau.
-- Build gagal karena tema tidak ditemukan: tema harus dipasang dengan `git submodule add`, dan langkah Checkout harus punya `submodules: recursive`.
-- Tulisan baru tidak muncul: cek `draft = false` dan tanggalnya bukan di masa depan. Hugo melewatkan tulisan bertanggal masa depan saat build.
+- Situs tampil tanpa CSS atau link-nya nyasar: pastiin perintah build pakai `--baseURL` kayak di workflow di atas.
+- Muncul 404: cek **Source** di Settings → Pages udah **GitHub Actions**, dan run terakhir di tab Actions hijau.
+- Build gagal karena tema nggak ketemu: tema harus dipasang pakai `git submodule add`, dan langkah Checkout harus ada `submodules: recursive`.
+- Postingan baru nggak muncul: cek `draft = false` dan tanggalnya bukan di masa depan. Hugo nge-skip postingan bertanggal masa depan pas build.
