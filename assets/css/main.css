@@ -1461,18 +1461,14 @@ a {
   vertical-align: top;
 }
 
-/* images: standalone images are shown smaller than the text column; a tap or
+/* images: standalone images fill the text column, like code blocks; a tap or
    click opens them full screen (.viewer below, assets/js/zoom.js) */
 .prose figure {
-  width: min-content; /* as wide as the image, so the caption wraps under it */
-  max-width: 100%;
-  margin-inline: auto;
+  width: 100%; /* as wide as the text column and the code blocks */
+  margin-inline: 0;
 }
 .prose figure img {
-  /* its own width, but at most 26rem, 3/4 of the screen, and 22rem tall
-     (--w and --r = width and width/height ratio, set by render-image.html) */
-  width: min(var(--w, 26rem), 26rem, 75vw, 22rem * var(--r, 2));
-  max-width: none; /* a % max-width would let the figure shrink it to the caption's longest word */
+  width: 100%;
 }
 .prose img {
   border: 1px solid var(--line);

@@ -1,7 +1,7 @@
 {{- /*
   Markdown images → responsive WebP with srcset when the image is a page
   resource (an image in the post's folder) or a global resource (assets/).
-  Standalone images become a <figure>, shown smaller than the text column;
+  Standalone images become a <figure> as wide as the text column;
   tapping one opens it full screen (assets/js/zoom.js), or opens the image
   file when JavaScript is off. The optional title becomes the caption:
     ![Alt text](photo.jpg "Caption")
@@ -55,12 +55,12 @@
 {{- end -}}
 {{- if .IsBlock -}}
 {{- .Page.Store.Set "hasZoom" true -}}
-{{- /* preview: at most 26rem and 3/4 of the screen wide (see .prose figure img in main.css) */ -}}
+{{- /* preview: the full text column, at most 42rem (see .prose figure img in main.css) */ -}}
 <figure>
   <a class="zoom" href="{{ $full }}"{{ with $fullW }} data-w="{{ . }}" data-h="{{ $fullH }}"{{ end }}>
     <img src="{{ $src }}" alt="{{ .PlainText }}"
-      {{- with $srcset }} srcset="{{ . }}" sizes="(min-width: 34.7rem) 26rem, 75vw"{{ end }}
-      {{- with $width }} width="{{ . }}" height="{{ $height }}" style="--w: {{ . }}px; --r: {{ printf "%.4f" (div (float .) $height) }}"{{ end }} loading="lazy" decoding="async">
+      {{- with $srcset }} srcset="{{ . }}" sizes="(min-width: 46rem) 42rem, 100vw"{{ end }}
+      {{- with $width }} width="{{ . }}" height="{{ $height }}"{{ end }} loading="lazy" decoding="async">
     <span class="visually-hidden">{{ T "image_full" }}</span>
   </a>
   {{- with .Title }}
