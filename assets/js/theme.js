@@ -3,7 +3,7 @@
 // browser UI colour (theme-color) in sync.
 (() => {
   const root = document.documentElement;
-  const colors = { light: "#ffffff", dark: "#000000" };
+  const colors = { light: "#ffffff", dark: "#141414" };
   const buttons = document.querySelectorAll("[data-theme-toggle]");
   const metas = document.querySelectorAll('meta[name="theme-color"]');
 
@@ -11,14 +11,6 @@
     const theme = root.dataset.theme === "dark" ? "dark" : "light";
     metas.forEach((m) => m.setAttribute("content", colors[theme]));
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(theme === "dark")));
-  };
-
-  const stored = () => {
-    try {
-      return localStorage.getItem("theme");
-    } catch (e) {
-      return null;
-    }
   };
 
   buttons.forEach((btn) =>
@@ -32,14 +24,6 @@
     })
   );
 
-  // Follow the OS setting live, unless the visitor picked a theme manually.
-  const mq = matchMedia("(prefers-color-scheme: dark)");
-  const onChange = (e) => {
-    if (stored()) return;
-    root.dataset.theme = e.matches ? "dark" : "light";
-    sync();
-  };
-  if (mq.addEventListener) mq.addEventListener("change", onChange);
-
+  // Dark is the default for everyone; only the button switches to light.
   sync();
 })();
