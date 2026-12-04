@@ -1,50 +1,51 @@
 ---
-title: "OS yang Saya Gunakan dan Panduan Install"
+title: "Install Arch Linux dengan archinstall"
+aliases: ["/notes/the-os-i-use/", "/id/catatan/os-yang-saya-gunakan/"]  # alamat lama (EN dan /id/)
 date: 2026-11-27T18:00:00+07:00
-description: "Saya memakai Arch Linux. Ini panduan singkat menginstalnya dengan archinstall, lengkap dengan gambar tiap langkah."
+description: "Cara install Arch Linux pakai archinstall, dari download ISO sampai masuk desktop."
 tags: ["linux", "arch-linux", "panduan"]
 cover: "cover.png"
 ---
 
-Sistem operasi yang saya pakai adalah **Arch Linux**. Arch dikenal dengan instalasi manualnya, tapi sekarang image instalasinya sudah menyertakan **archinstall**, installer berbasis menu yang menanyakan beberapa hal lalu mengerjakan sisanya. Catatan ini versi singkatnya: dari unduh ISO sampai booting pertama.
+Saya pakai **Arch Linux** sehari-hari. Dulu install Arch harus manual lewat banyak perintah. Sekarang ISO-nya sudah membawa **archinstall**, installer berbasis menu: kita tinggal pilih, sisanya dikerjakan otomatis.
 
-Semua gambar di bawah diambil dari ISO 2026.11.01 dengan archinstall 4.5, ditampilkan hitam-putih. Di versi yang lebih baru, menunya bisa sedikit berbeda.
+Gambar di bawah diambil dari ISO 2026.11.01 (archinstall 4.5). Di versi yang lebih baru, tampilannya mungkin sedikit beda.
 
 ## Yang perlu disiapkan
 
-- Komputer 64-bit (x86_64). Disk yang dipilih nanti akan **dihapus total**, jadi cadangkan dulu datamu.
-- Flashdisk minimal 2 GB (ISO-nya sekitar 1,3 GB). Isinya juga akan terhapus.
-- Koneksi internet, lewat kabel atau Wi-Fi. archinstall mengunduh paket saat instalasi.
+- Komputer 64-bit. Disk yang dipakai nanti **dihapus total**, jadi backup dulu datanya.
+- Flashdisk minimal 2 GB. Isinya juga ikut terhapus.
+- Internet, lewat kabel atau Wi-Fi. Paket diunduh saat install.
 
-## 1. Unduh ISO
+## 1. Download ISO
 
-Unduh ISO terbaru dari [archlinux.org/download](https://archlinux.org/download/) lewat mirror terdekat. Supaya yakin filenya utuh, cocokkan checksum-nya dengan yang tertera di halaman unduhan:
+Ambil ISO terbaru di [archlinux.org/download](https://archlinux.org/download/). Cek checksum-nya, hasilnya harus sama dengan yang ada di halaman download:
 
 ```bash
 sha256sum archlinux-2026.11.01-x86_64.iso
 ```
 
-## 2. Tulis ISO ke flashdisk
+## 2. Buat flashdisk bootable
 
-Di Linux, cari nama flashdisk dengan `lsblk`, lalu tulis ISO-nya. Ganti `/dev/sdX` dengan flashdisk kamu dan pastikan benar, karena semua isinya akan ditimpa:
+Di Linux, cek nama flashdisk dengan `lsblk`, lalu tulis ISO-nya. Ganti `/dev/sdX` dengan flashdisk kamu. Jangan sampai salah pilih, isinya bakal ditimpa:
 
 ```bash
 sudo dd bs=4M if=archlinux-2026.11.01-x86_64.iso of=/dev/sdX conv=fsync oflag=direct status=progress
 ```
 
-Di Windows, pakai [Rufus](https://rufus.ie/): pilih ISO dan flashdisk, lalu klik **START**. Kalau flashdisk-nya tidak mau boot, tulis ulang dengan mode **DD Image**.
+Di Windows, pakai [Rufus](https://rufus.ie/). Pilih ISO dan flashdisk, lalu klik **START**. Kalau flashdisk-nya tidak bisa boot, ulangi dengan mode **DD Image**.
 
 ## 3. Boot dari flashdisk
 
-Matikan **Secure Boot** di pengaturan BIOS/UEFI, karena image instalasi Arch tidak mendukungnya. Lalu boot dari flashdisk lewat menu boot (tombolnya tergantung merek, biasanya F12, F11, F10, atau Esc) dan pilih **Arch Linux install medium (x86_64, UEFI)**.
+Matikan **Secure Boot** dulu di BIOS/UEFI, karena ISO Arch tidak mendukungnya. Buka boot menu (biasanya F12, F11, F10, atau Esc, tergantung merek), pilih flashdisk, lalu pilih **Arch Linux install medium (x86_64, UEFI)**.
 
-![Menu boot ISO Arch Linux](boot-menu.png "Pilih entri pertama, lalu tekan Enter.")
+![Menu boot ISO Arch Linux](boot-menu.png "Pilih yang paling atas, lalu Enter.")
 
-Setelah beberapa saat, kamu sudah masuk sebagai root dengan prompt `root@archiso ~ #`. Kalau tulisannya terlalu kecil di layar beresolusi tinggi, perbesar dengan `setfont ter-132b`.
+Tunggu sampai muncul prompt `root@archiso ~ #`. Kalau hurufnya terlalu kecil, jalankan `setfont ter-132b`.
 
 ## 4. Sambungkan internet
 
-Kabel LAN langsung tersambung sendiri. Untuk Wi-Fi, pakai `iwctl`. Ganti `wlan0` dengan nama perangkat dari perintah pertama:
+Kabel LAN langsung jalan. Kalau pakai Wi-Fi, sambungkan lewat `iwctl`. Ganti `wlan0` dengan nama perangkat yang muncul di perintah pertama:
 
 ```bash
 iwctl device list
@@ -67,46 +68,46 @@ archinstall
 
 ![Menu utama archinstall](archinstall-menu.png "Menu utama archinstall 4.5.")
 
-Gunakan tombol panah untuk bergerak, Enter untuk membuka, Esc untuk kembali, dan `/` untuk mencari di daftar yang panjang. Kalau ISO-mu sudah agak lama, perbarui archinstall dulu dengan `pacman -Sy archinstall`.
+Pakai panah untuk pindah, Enter untuk masuk, Esc untuk kembali, dan `/` untuk mencari. Kalau ISO-nya sudah lama, update dulu archinstall-nya dengan `pacman -Sy archinstall`.
 
-## 6. Isi menunya
+## 6. Atur pilihan
 
-Sebagian besar bisa dibiarkan default. Yang perlu diisi:
+Kebanyakan biarkan default. Yang perlu diubah cuma ini:
 
-**Mirrors and repositories** → **Select regions** → tandai **Indonesia** dengan Spasi, supaya unduhan lebih cepat.
+**Mirrors and repositories** → **Select regions** → tandai **Indonesia** pakai Spasi supaya download lebih cepat.
 
-**Disk configuration** → **Partitioning** → **Use a best-effort default partition layout**. Tandai disk tujuan dengan Spasi, tekan Enter, lalu pilih filesystem: **ext4** kalau mau simpel, **btrfs** kalau mau fitur snapshot.
+**Disk configuration** → **Partitioning** → **Use a best-effort default partition layout**. Tandai disk tujuan pakai Spasi, tekan Enter, lalu pilih filesystem. Pilih **ext4** kalau mau simpel, atau **btrfs** kalau butuh snapshot.
 
 ![Pilihan konfigurasi disk di archinstall](disk-layout.png "Pilih layout otomatis.")
 
-![Daftar disk di archinstall](disk-select.png "Pastikan disk yang ditandai benar, karena semua isinya akan dihapus.")
+![Daftar disk di archinstall](disk-select.png "Pastikan disk yang ditandai sudah benar. Semua isinya bakal dihapus.")
 
-**Authentication** → **User account** → **Add a user**. Isi nama pengguna dan kata sandi, lalu jawab **Yes** saat ditanya apakah pengguna itu superuser (sudo). **Root password** boleh diisi juga; kalau dikosongkan, akun root dinonaktifkan dan kamu memakai sudo.
+**Authentication** → **User account** → **Add a user**. Isi username dan password, lalu jawab **Yes** waktu ditanya superuser (sudo). **Root password** boleh dikosongkan. Akun root jadi nonaktif dan kamu pakai sudo.
 
-**Profile** → **Type** → **Desktop**, lalu tandai desktop yang kamu mau, misalnya GNOME atau KDE Plasma. Kembali di menu Profile, pilih **Graphics driver** sesuai kartu grafis: **All open-source** aman untuk Intel dan AMD, sedangkan untuk NVIDIA seri GTX 16 atau RTX 20 ke atas pilih **Nvidia (open kernel module…)**.
+**Profile** → **Type** → **Desktop**, lalu pilih desktop-nya, misalnya GNOME atau KDE Plasma. Masih di menu Profile, buka **Graphics driver**. Intel dan AMD cukup pilih **All open-source**. NVIDIA GTX 16, RTX 20, atau yang lebih baru pilih **Nvidia (open kernel module…)**.
 
-![Daftar desktop di archinstall](desktop.png "Contoh: KDE Plasma dipilih. Di kanan terlihat paket yang akan dipasang.")
+![Daftar desktop di archinstall](desktop.png "Contoh dengan KDE Plasma. Panel kanan menampilkan paket yang akan di-install.")
 
-**Applications** → **Audio** → **pipewire**. Defaultnya "No audio server", artinya tidak ada suara.
+**Applications** → **Audio** → **pipewire**. Kalau dibiarkan default ("No audio server"), tidak ada suara.
 
-**Network configuration** → **Use Network Manager (default backend)**. Tanpa ini, sistem yang terpasang tidak punya pengaturan jaringan.
+**Network configuration** → **Use Network Manager (default backend)**. Kalau dilewati, sistem hasil install tidak punya pengatur jaringan.
 
 **Timezone**: tekan `/`, ketik `Jakarta`, lalu pilih **Asia/Jakarta**.
 
 ## 7. Install
 
-Arahkan ke **Install**. Panel kanan menampilkan ringkasan semua pilihan; pastikan tertulis **Ready to install** tanpa peringatan.
+Pilih **Install**. Cek ringkasan di panel kanan, harus tertulis **Ready to install** tanpa peringatan.
 
-![Ringkasan sebelum instalasi di archinstall](ready.png "Ringkasan pilihan sebelum instalasi.")
+![Ringkasan sebelum instalasi di archinstall](ready.png "Ringkasan pilihan sebelum install.")
 
-Tekan Enter, lalu pilih **Yes**. archinstall akan mengunduh dan memasang semuanya; lamanya tergantung kecepatan internet. Setelah muncul **Installation completed**, pilih **Reboot system** dan cabut flashdisk saat komputer menyala ulang. Berikutnya kamu akan disambut layar login desktop.
+Tekan Enter, lalu pilih **Yes**. Lamanya tergantung kecepatan internet. Setelah muncul **Installation completed**, pilih **Reboot system** dan cabut flashdisk. Komputer akan masuk ke layar login desktop.
 
-## Setelah boot pertama
+## Setelah login pertama
 
-Perbarui sistem:
+Update sistem:
 
 ```bash
 sudo pacman -Syu
 ```
 
-Untuk hal lain, rujukan terbaik adalah [Arch Wiki](https://wiki.archlinux.org/).
+Kalau butuh referensi lain, buka [Arch Wiki](https://wiki.archlinux.org/).

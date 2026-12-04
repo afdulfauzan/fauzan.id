@@ -1,5 +1,6 @@
 ---
-title: "Setup High Availability Proxmox VE dengan 3 Node dan Ceph"
+title: "High Availability Proxmox VE dengan 3 Node dan Ceph"
+aliases: ["/notes/proxmox-ha-3-nodes/", "/id/catatan/ha-proxmox-3-node/"]  # alamat lama (EN dan /id/)
 date: 2026-12-05T03:00:00+07:00
 description: "Langkah membuat cluster Proxmox VE 9.3 tiga node dengan Ceph dan HA, supaya VM otomatis jalan lagi di node lain kalau satu server mati."
 tags: ["linux", "proxmox", "ceph", "panduan"]

@@ -1,7 +1,5 @@
 ---
-title: "Catatan"
-description: "Semua catatan di fauzan.id."
-aliases: ["/blog/"]  # alamat lama /id/blog/ (Hugo menambah /id/ sendiri)
+title: "Blog"
+description: "Semua tulisan di fauzan.id."
+aliases: ["/notes/", "/id/catatan/", "/id/blog/"]  # alamat lama
 ---
-
-Panduan dan pemikiran, dari yang terbaru.

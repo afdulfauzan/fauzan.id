@@ -1,6 +1,6 @@
 ---
-title: "Halo, Dunia"
-aliases: ["/blog/halo-dunia/"]  # alamat lama /id/blog/halo-dunia/ (Hugo menambah /id/ sendiri)
+title: "Halo Dunia"
+aliases: ["/notes/hello-world/", "/id/catatan/halo-dunia/", "/blog/hello-world/", "/id/blog/halo-dunia/"]  # alamat lama (EN dan /id/)
 date: 2026-11-25T09:00:00+07:00
 description: "Tulisan pertama di fauzan.id: tentang blog ini dan apa saja yang akan ditulis di sini."
 tags: ["catatan"]

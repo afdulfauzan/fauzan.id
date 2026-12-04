@@ -1,6 +1,6 @@
 ---
 title: "Contoh Format Tulisan"
-aliases: ["/blog/contoh-format/"]  # alamat lama /id/blog/contoh-format/ (Hugo menambah /id/ sendiri)
+aliases: ["/notes/formatting-example/", "/id/catatan/contoh-format/", "/blog/formatting-example/", "/id/blog/contoh-format/"]  # alamat lama (EN dan /id/)
 date: 2026-11-26T20:00:00+07:00
 description: "Contoh semua elemen yang bisa dipakai dalam tulisan: judul, daftar, kutipan, kode, tabel, dan gambar."
 tags: ["hugo", "panduan"]

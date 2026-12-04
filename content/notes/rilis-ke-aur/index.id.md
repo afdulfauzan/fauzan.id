@@ -1,36 +1,37 @@
 ---
-title: "Rilis Aplikasimu ke AUR: Dari PKGBUILD sampai git push"
+title: "Cara Merilis Paket ke AUR"
+aliases: ["/notes/ship-to-aur/", "/id/catatan/rilis-ke-aur/"]  # alamat lama (EN dan /id/)
 date: 2026-11-28T12:00:00+07:00
-description: "Langkah singkat menerbitkan paket di AUR: SSH key, PKGBUILD, tes build dengan makepkg, .SRCINFO, lalu git push ke aur.archlinux.org."
+description: "Langkah upload paket ke AUR, dari bikin SSH key sampai git push ke aur.archlinux.org."
 tags: ["linux", "arch-linux", "aur", "panduan"]
 cover: "cover.png"
 ---
 
-Paket di AUR (Arch User Repository) berupa repo git kecil. Isinya `PKGBUILD`, resep yang dipakai `makepkg` untuk membangun paket di komputer pengguna, dan `.SRCINFO`, ringkasan PKGBUILD yang dibaca situs AUR.
+Paket di AUR (Arch User Repository) sebenarnya repo git kecil. Isinya dua file utama: `PKGBUILD`, resep yang dipakai `makepkg` untuk build paket di komputer pengguna, dan `.SRCINFO`, ringkasan PKGBUILD yang dibaca situs AUR.
 
-Contoh di sini memakai aplikasi CLI kecil bernama `halo` yang rilisnya ada di GitHub. Ganti nama, URL, dan isi `package()` sesuai aplikasimu. Langkah-langkahnya sudah dites di container Arch Linux (pacman 7.1, git 2.56). Push ke aur.archlinux.org tidak ikut dites karena butuh akun sungguhan, jadi bagian itu mengikuti Arch Wiki.
+Contoh di sini pakai aplikasi CLI kecil bernama `halo` yang rilisnya ada di GitHub. Ganti nama, URL, dan isi `package()` sesuai aplikasimu.
 
 ## Sebelum mulai
 
-- Pastikan aplikasinya belum ada di [repo resmi](https://archlinux.org/packages/) maupun di [AUR](https://aur.archlinux.org/packages). Aplikasi dari repo resmi tidak boleh masuk AUR, dan paket ganda bisa dihapus tanpa peringatan.
-- Nama paket pakai huruf kecil. Paket yang membangun dari commit terbaru diberi akhiran `-git`, dan paket yang memakai file biner jadi diberi akhiran `-bin`.
-- Pasang alat yang dibutuhkan:
+- Cek dulu aplikasinya belum ada di [repo resmi](https://archlinux.org/packages/) atau di [AUR](https://aur.archlinux.org/packages). Aplikasi yang sudah ada di repo resmi tidak boleh masuk AUR, dan paket dobel bisa dihapus tanpa pemberitahuan.
+- Nama paket pakai huruf kecil. Tambahkan akhiran `-git` kalau paketnya build dari commit terbaru, atau `-bin` kalau isinya file biner yang sudah jadi.
+- Install tool yang dibutuhkan:
 
 ```bash
 sudo pacman -S --needed base-devel git openssh pacman-contrib namcap
 ```
 
-`openssh` dipakai untuk SSH key dan push, `updpkgsums` ada di paket `pacman-contrib`, dan `namcap` mengecek kesalahan umum pada paket.
+`openssh` untuk SSH key dan push, `pacman-contrib` berisi `updpkgsums`, dan `namcap` mengecek kesalahan umum di paket.
 
-## Siapkan akun dan SSH key
+## Buat akun dan SSH key
 
-Daftar di [aur.archlinux.org/register](https://aur.archlinux.org/register). AUR menerima push lewat SSH, jadi buat key khusus untuk AUR:
+Daftar di [aur.archlinux.org/register](https://aur.archlinux.org/register). Push ke AUR lewat SSH, jadi buat key khusus:
 
 ```bash
 ssh-keygen -f ~/.ssh/aur
 ```
 
-Tambahkan ini ke `~/.ssh/config` supaya SSH memakai key tadi setiap kali terhubung ke AUR:
+Tambahkan ini ke `~/.ssh/config` supaya key tadi otomatis dipakai:
 
 ```text
 Host aur.archlinux.org
@@ -38,18 +39,18 @@ Host aur.archlinux.org
   User aur
 ```
 
-Salin isi `~/.ssh/aur.pub` ke profilmu di situs AUR (menu My Account). Setelah tersimpan, `ssh aur@aur.archlinux.org help` menampilkan daftar perintah AUR, tanda key-nya sudah diterima.
+Tempel isi `~/.ssh/aur.pub` di halaman My Account di situs AUR. Cek dengan `ssh aur@aur.archlinux.org help`. Kalau muncul daftar perintah, key-nya sudah diterima.
 
-## Clone repo paket yang masih kosong
+## Clone repo paket
 
-Paket baru muncul di situs AUR setelah push pertama, tapi repo-nya yang masih kosong sudah bisa di-clone dari awal. Clone dengan nama paketnya:
+Repo untuk paket baru bisa langsung di-clone walaupun masih kosong. Paketnya baru muncul di situs AUR setelah push pertama.
 
 ```bash
 git -c init.defaultBranch=master clone ssh://aur@aur.archlinux.org/halo.git
 cd halo
 ```
 
-Untuk paket baru, git menampilkan `warning: You appear to have cloned an empty repository.` dan itu wajar. AUR hanya menerima push ke branch `master`, karena itu ada opsi `init.defaultBranch=master`.
+Untuk paket baru, git menampilkan `warning: You appear to have cloned an empty repository.` Itu normal. Opsi `init.defaultBranch=master` dipakai karena AUR cuma menerima push ke branch `master`.
 
 ## Tulis PKGBUILD
 
@@ -77,13 +78,13 @@ package() {
 
 Yang perlu disesuaikan:
 
-- `pkgver` adalah versi aplikasinya. `pkgrel` mulai dari 1 dan dinaikkan kalau pengguna perlu membangun ulang versi aplikasi yang sama, misalnya setelah dependensi diperbaiki.
+- `pkgver` itu versi aplikasi. `pkgrel` mulai dari 1. Naikkan kalau paketnya perlu di-build ulang di versi aplikasi yang sama, misalnya setelah dependensi dibetulkan.
 - `arch=('any')` untuk script. Aplikasi yang dikompilasi pakai `arch=('x86_64')`.
-- `license` memakai kode SPDX, misalnya `MIT` atau `GPL-3.0-or-later`.
-- `source` mengunduh arsip tag `v1.0.0` dari GitHub dan menamainya `halo-1.0.0.tar.gz`. Isinya ada di folder `halo-1.0.0`, makanya `package()` masuk ke `$pkgname-$pkgver`.
-- Aplikasi yang perlu dikompilasi butuh fungsi `build()` sebelum `package()`, misalnya yang menjalankan `make`.
+- `license` pakai kode SPDX, misalnya `MIT` atau `GPL-3.0-or-later`.
+- `source` mengunduh arsip tag `v1.0.0` dari GitHub dan menyimpannya sebagai `halo-1.0.0.tar.gz`. Isinya ada di folder `halo-1.0.0`, makanya `package()` masuk ke `$pkgname-$pkgver` dulu.
+- Kalau aplikasinya perlu dikompilasi, tambahkan fungsi `build()` sebelum `package()`, misalnya untuk menjalankan `make`.
 
-Baris `# Maintainer` terlihat publik, jadi tulis emailnya dengan format seperti `nama at domain dot com` supaya tidak gampang dipanen bot spam.
+Baris `# Maintainer` bisa dilihat publik. Tulis emailnya seperti `nama at domain dot com` supaya tidak gampang diambil bot spam.
 
 ## Isi checksum dan tes build
 
@@ -93,21 +94,21 @@ makepkg -si
 namcap PKGBUILD *.pkg.tar.zst
 ```
 
-`updpkgsums` mengunduh source lalu mengganti `SKIP` dengan checksum aslinya. `makepkg -si` membangun paket dan langsung memasangnya, jadi perintah `halo` bisa dicoba. Kalau `namcap` tidak mengeluarkan apa-apa, berarti ia tidak menemukan masalah.
+`updpkgsums` mengunduh source dan mengganti `SKIP` dengan checksum yang benar. `makepkg -si` build paket lalu langsung meng-install-nya, jadi perintah `halo` bisa dicoba. Kalau `namcap` tidak menampilkan apa-apa, berarti tidak ada masalah.
 
 ## Buat .SRCINFO
 
-Situs AUR membaca info paket (versi, deskripsi, dependensi) dari `.SRCINFO`:
+Situs AUR mengambil info paket (versi, deskripsi, dependensi) dari `.SRCINFO`:
 
 ```bash
 makepkg --printsrcinfo > .SRCINFO
 ```
 
-Jalankan ulang setiap kali PKGBUILD berubah. AUR menolak push kalau `.SRCINFO` tidak ikut di commit terakhir.
+Jalankan lagi setiap PKGBUILD diubah. Push bakal ditolak kalau `.SRCINFO` tidak ikut di commit terakhir.
 
 ## Commit dan push
 
-Folder ini sekarang juga berisi hasil build (`src/`, `pkg/`, arsip source, dan file `.pkg.tar.zst`) yang tidak perlu diunggah. Buat `.gitignore` yang hanya meloloskan file paket:
+Folder ini sekarang juga berisi hasil build (`src/`, `pkg/`, arsip source, file `.pkg.tar.zst`) yang tidak perlu di-upload. Buat `.gitignore` yang cuma meloloskan file paket:
 
 ```text
 *
@@ -117,15 +118,15 @@ Folder ini sekarang juga berisi hasil build (`src/`, `pkg/`, arsip source, dan f
 !LICENSE
 ```
 
-Baris `*` mengabaikan semua file, dan baris berawalan `!` membuat pengecualian. Kalau paketmu punya file lain seperti patch, tambahkan juga di sini.
+`*` mengabaikan semua file, dan baris yang diawali `!` jadi pengecualian. Kalau ada file lain seperti patch, tambahkan juga di sini.
 
-Panduan AUR juga meminta lisensi untuk file-file paket itu sendiri (bukan lisensi aplikasinya) dan menyarankan 0BSD. Teksnya ada di repo devtools milik Arch:
+Aturan AUR juga minta lisensi untuk file paketnya sendiri (bukan lisensi aplikasinya), dan yang disarankan 0BSD. Ambil teksnya dari repo devtools Arch:
 
 ```bash
 curl -o LICENSE https://gitlab.archlinux.org/archlinux/devtools/-/raw/master/data/LICENSE
 ```
 
-Commit memakai nama dan email dari `git config` global, dan keduanya tampil publik di riwayat AUR. Untuk memakai identitas lain di repo ini saja, jalankan `git config user.name "..."` dan `git config user.email "..."` sebelum commit. Lalu:
+Nama dan email dari `git config` global ikut tercatat di commit dan bisa dilihat publik di AUR. Kalau mau pakai identitas lain khusus repo ini, jalankan `git config user.name "..."` dan `git config user.email "..."` dulu. Setelah itu:
 
 ```bash
 git add .
@@ -133,11 +134,11 @@ git commit -m "Initial upload: halo 1.0.0"
 git push
 ```
 
-Begitu push berhasil, paketnya tampil di `https://aur.archlinux.org/packages/halo` dan bisa dipasang dengan AUR helper, misalnya `yay -S halo`.
+Kalau push berhasil, paketnya muncul di `https://aur.archlinux.org/packages/halo` dan bisa di-install pakai AUR helper, misalnya `yay -S halo`.
 
 ## Update ke versi baru
 
-Saat aplikasinya merilis versi baru, misalnya 1.0.1, ubah `pkgver=1.0.1` dan kembalikan `pkgrel=1` di PKGBUILD. Lalu:
+Kalau aplikasinya rilis versi baru, misalnya 1.0.1, ubah `pkgver=1.0.1` dan set `pkgrel=1` lagi. Lalu:
 
 ```bash
 updpkgsums
@@ -147,4 +148,4 @@ git commit -am "Update to 1.0.1"
 git push
 ```
 
-Kalau yang berubah hanya PKGBUILD (misalnya ada dependensi yang kurang) dan versi aplikasinya tetap, naikkan `pkgrel` saja. Membetulkan salah ketik kecil di PKGBUILD tidak perlu menaikkan `pkgrel`.
+Kalau versi aplikasinya sama dan yang berubah cuma PKGBUILD (misalnya ada dependensi yang kurang), cukup naikkan `pkgrel`. Salah ketik kecil yang tidak mengubah hasil build tidak perlu menaikkan `pkgrel`.
