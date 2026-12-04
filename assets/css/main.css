@@ -1521,27 +1521,11 @@ a {
   text-decoration: none;
 }
 
-/* phones: let code and tables use the full screen width */
+/* phones: tables use the full screen width; code blocks keep the text margins
+   and their rounded box (they scroll sideways when a line is too long) */
 @media (max-width: 39.99rem) {
-  .prose > :is(pre, .highlight, .code-block, .table-wrap) {
-    margin-inline: calc(-1 * var(--gutter));
-  }
-  .prose > pre,
-  .prose > .highlight pre,
-  .prose > .code-block pre {
-    border-inline: 0;
-    padding-inline: var(--gutter);
-  }
-  .prose > .code-block {
-    border-inline: 0;
-  }
-  .prose > .code-block .code-head::before {
-    padding-left: var(--gutter);
-  }
-  .prose > .code-block .code-copy {
-    padding-inline: var(--gutter);
-  }
   .prose > .table-wrap {
+    margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
   }
 }
