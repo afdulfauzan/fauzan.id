@@ -55,7 +55,8 @@
   --text-3xl: clamp(2.5rem, 1.9rem + 3vw, 4.25rem);
 
   --gutter: clamp(1.25rem, 0.9rem + 1.75vw, 2rem);
-  --measure: 42rem;   /* ≈ 68 characters of body text */
+  --wide: 72rem;      /* page width on big screens: header, footer, home, lists */
+  --measure: 42rem;   /* text column: ≈ 75 characters of body text */
   --bleed: 0.75rem;   /* how far hover backgrounds reach past the text column */
   --header-h: 4rem;   /* sticky header height (keeps #anchors visible) */
   --bar-h: 3.5rem;    /* bottom bar of long posts on phones/tablets (table of contents) */
@@ -138,11 +139,17 @@ a {
   outline-offset: 3px;
 }
 
+/* one centred column on phones and tablets; the wider page from 75rem (laptops and up) */
 .wrap {
   width: 100%;
   max-width: calc(var(--measure) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+@media (min-width: 75rem) {
+  .wrap {
+    max-width: calc(var(--wide) + 2 * var(--gutter));
+  }
 }
 
 .visually-hidden {
@@ -681,6 +688,7 @@ a {
   margin: 0.5rem 0 0;
   overflow: hidden;
   color: var(--muted);
+  text-wrap: pretty; /* no lone word on the last line of the wide list */
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   line-clamp: 2;
@@ -1157,15 +1165,18 @@ a {
 }
 
 @media (min-width: 75rem) {
+  /* the text keeps --measure on the left; the table of contents gets a column on the right */
   .post-body {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) 16rem;
+    justify-content: space-between;
+    column-gap: 3rem;
+  }
+  .post-body > .prose {
+    grid-area: 1 / 1;
   }
   .toc {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(100% + var(--gutter) + 1.5rem);
-    width: min(15rem, calc((100vw - var(--measure)) / 2 - var(--gutter) - 3rem));
+    grid-area: 1 / 2;
     margin: 0;
     padding: 2.25rem 0 0;
     border: 0;
