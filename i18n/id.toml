@@ -47,6 +47,12 @@ back_home = "Back to home"
 rss_description = "Latest posts on {{ .Title }}"
 page_n = "Page {{ .Count }}"
 
+word_count = "{{ .Count }} words"
+share = "Share"
+share_on = "Share on {{ .Name }}"
+support_text = "Enjoyed this post? Support the writer via"
+donate = "Donate on Saweria"
+
 [reading_time]
 one = "{{ .Count }} min read"
 other = "{{ .Count }} min read"

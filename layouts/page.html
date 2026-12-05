@@ -19,6 +19,7 @@
     <div class="prose{{ if site.Params.monochromeImages }} mono-img{{ end }}">
       {{ .Content }}
     </div>
+    {{- if $isPost }}{{ partial "share.html" . }}{{ end }}
   </div>
 
   {{- if $isPost }}

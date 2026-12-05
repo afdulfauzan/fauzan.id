@@ -959,6 +959,100 @@ a {
   margin-top: 0.25rem;
 }
 
+/* ---------- Share links and donation box under a post (layouts/_partials/share.html) ---------- */
+.post-end {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 0 clamp(2.5rem, 2rem + 2vw, 3.5rem); /* the prose above already ends with padding */
+}
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.share-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.share-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.share-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+.share-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.support {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+.support-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.support-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--fg);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.support-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .share-btn:hover {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .support-btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+.share-btn:active,
+.support-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
 .post-nav {
   display: grid;
   margin-bottom: clamp(3rem, 2rem + 4vw, 5rem);
@@ -1185,6 +1279,9 @@ a {
   }
   .post-body > .prose {
     grid-area: 1 / 1;
+  }
+  .post-end {
+    grid-area: 2 / 1;
   }
   .toc {
     grid-area: 1 / 2;
@@ -1924,6 +2021,7 @@ a {
   .code-copy,
   .viewer,
   .post-nav,
+  .post-end,
   .site-footer {
     display: none;
   }

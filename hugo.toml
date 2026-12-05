@@ -51,6 +51,7 @@ defaultContentLanguageInSubdir = false
   author = "Fauzan"                  # GANTI: nama yang ditampilkan
   email = "me@fauzan.id"             # email di halaman Kontak
   monochromeImages = false           # true = gambar di tulisan tampil grayscale
+  donate = "https://saweria.co/afdulfauzan"  # tombol donasi di bawah tiap tulisan (kosongkan untuk menyembunyikan)
 
   # Link sosial. contact = true → tampil di halaman Kontak, footer = true → tampil di footer.
   [[params.social]]
