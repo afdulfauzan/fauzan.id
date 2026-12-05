@@ -17,6 +17,12 @@
 {{- $term := .term }}
 {{- $t := .start }}
 {{- $prompt := $term.prompt | default "$" }}
+<div class="term-wrap">
+  {{- /* a cat peeking over the top right corner, drawn in the text colour so it follows
+       the theme: the PNG is only used as a mask (see "Home terminal" in main.css) */}}
+  {{- with resources.Get "images/cat.png" }}
+  <span class="term-cat" aria-hidden="true" style="{{ printf "--cat: url(%s)" (. | fingerprint).RelPermalink | safeCSS }}"></span>
+  {{- end }}
 <div class="term">
   <div class="term-bar" aria-hidden="true">
     {{- with $term.title }}
@@ -42,5 +48,6 @@
     {{- end }}
     <div class="term-line" style="--show: {{ $t }}ms" aria-hidden="true"><span class="term-ps1">{{ $prompt }}</span> <span class="term-cursor"></span></div>
   </div>
+</div>
 </div>
 {{- /**/ -}}

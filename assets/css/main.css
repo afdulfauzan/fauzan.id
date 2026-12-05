@@ -509,9 +509,28 @@ a {
    "Enter". All the text is in the page from the start: covers (::after, in the
    terminal's background colour) hide what hasn't happened yet, so nothing moves
    or reflows. With reduced motion everything shows at once. */
+.term-wrap {
+  --cat-w: clamp(5rem, 4rem + 3.5vw, 8rem);
+  position: relative;
+  margin-top: calc(var(--cat-w) * 0.69 + 0.75rem); /* room for the cat above the window */
+}
+/* the cat (assets/images/cat.png, used as a mask) sits on the top edge of the window,
+   right side; its paws hang just over the edge. The ledge in the picture is at 93.3% of its height. */
+.term-cat {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: var(--cat-w);
+  aspect-ratio: 466 / 344;
+  transform: translateY(-93.3%);
+  background: var(--fg);
+  -webkit-mask: var(--cat) center / contain no-repeat;
+  mask: var(--cat) center / contain no-repeat;
+  pointer-events: none;
+}
 .term {
   --term-bg: var(--surface);
-  margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
