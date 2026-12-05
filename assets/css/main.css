@@ -1435,18 +1435,25 @@ a {
 }
 
 /* tables */
+/* tables: a rounded box like the code blocks, header row on --surface; the box
+   scrolls sideways when the table is wider than the text column */
 .table-wrap {
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9375em;
+  line-height: 1.55;
   font-variant-numeric: tabular-nums;
 }
 .prose th {
-  padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 2px solid var(--fg);
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -1456,9 +1463,16 @@ a {
   white-space: nowrap;
 }
 .prose td {
-  padding: 0.625rem 1rem 0.625rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
   vertical-align: top;
+}
+.prose tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+.prose td :not(pre) > code,
+.prose td > code {
+  white-space: nowrap; /* package names and commands stay on one line */
+  overflow-wrap: normal;
 }
 
 /* images: standalone images fill the text column, like code blocks; a tap or
@@ -1515,15 +1529,6 @@ a {
   font-family: var(--font-mono);
   font-size: 0.8em;
   text-decoration: none;
-}
-
-/* phones: tables use the full screen width; code blocks keep the text margins
-   and their rounded box (they scroll sideways when a line is too long) */
-@media (max-width: 39.99rem) {
-  .prose > .table-wrap {
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-  }
 }
 
 /* ---------- Full-screen image view (assets/js/zoom.js) ---------- */

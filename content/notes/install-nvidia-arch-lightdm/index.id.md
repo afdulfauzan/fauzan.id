@@ -23,13 +23,15 @@ lspci -k -d ::03xx
 
 ![Ilustrasi output lspci: GPU Intel UHD Graphics pakai driver i915, GPU NVIDIA GeForce GTX 1650 Mobile masih pakai nouveau](lspci.png "Ilustrasi output lspci di laptop Intel + GTX 1650.")
 
-Lihat nama GPU NVIDIA-nya, terus pilih paket driver sesuai generasinya:
+Lihat nama GPU NVIDIA-nya, terus pilih paket driver sesuai serinya:
 
-| GPU | Paket |
+| Seri GPU | Paket |
 |---|---|
-| Turing ke atas (GTX 16xx, RTX 20xx, dan yang lebih baru) | `nvidia-open` |
-| Maxwell dan Pascal (GTX 750, GTX 9xx, GTX 10xx) | `nvidia-580xx-dkms` dari AUR |
-| Lebih tua lagi | cek tabel di [Arch Wiki](https://wiki.archlinux.org/title/NVIDIA#Installation) |
+| GTX 16xx, RTX 20xx, dan yang lebih baru | `nvidia-open` |
+| GTX 750, 9xx, 10xx | `nvidia-580xx-dkms` (AUR) |
+| Lebih lama lagi | cek [Arch Wiki](https://wiki.archlinux.org/title/NVIDIA#Installation) |
+
+Kode chip di output `lspci` juga nunjukin generasinya. `TU`, `GA`, `AD`, dan `GB` (Turing ke atas) pakai `nvidia-open`. `GM` dan `GP` (Maxwell dan Pascal) pakai `nvidia-580xx-dkms`.
 
 Kalau kernelnya `linux-lts`, ganti `nvidia-open` jadi `nvidia-open-lts`. Buat kernel lain kayak `linux-zen`, pakai `nvidia-open-dkms` plus paket header kernelnya.
 
