@@ -8,7 +8,7 @@ cover: "cover.png"
 
 Update keamanan standar buat Ubuntu 22.04 bakal stop di Mei 2027, dan itu cuma buat paket di repo main. Paket di repo universe dari awal nggak dijamin dapet patch dari Canonical. Ubuntu Pro nutup dua-duanya lewat ESM (Expanded Security Maintenance) sampai Mei 2032, plus Livepatch buat nambal kernel tanpa reboot.
 
-Buat pemakaian pribadi, Pro gratis di maksimal 5 mesin. Kalau kamu anggota resmi Ubuntu Community, jatahnya 50 mesin.
+Buat pemakaian pribadi, Pro gratis di maksimal 5 mesin. Buat anggota resmi Ubuntu Community, jatahnya 50 mesin.
 
 ![Timeline Ubuntu 22.04: tanpa Pro update keamanan standar dari April 2022 sampai Mei 2027, pakai Pro lanjut ESM (esm-infra dan esm-apps) sampai Mei 2032](masa-support.png "Pro nambah 5 tahun update keamanan, buat main dan universe.")
 
@@ -21,7 +21,7 @@ Buat pemakaian pribadi, Pro gratis di maksimal 5 mesin. Kalau kamu anggota resmi
 
 ![Ilustrasi dashboard Ubuntu Pro: kartu Free Personal Token, gratis, 0 dari 5 mesin, token dengan tombol Copy](dashboard.png "Ilustrasi dashboard Ubuntu Pro. Token di gambar cuma contoh.")
 
-Token gratis nggak ada tanggal kedaluwarsanya, jadi nggak perlu diperpanjang. Perlakukan token kayak password. Jangan ditaruh di repo publik atau screenshot yang kamu share, soalnya siapa aja yang pegang token itu bisa attach mesinnya ke akun kamu dan makan jatah 5 mesin.
+Token gratis nggak ada tanggal kedaluwarsanya, jadi nggak perlu diperpanjang. Perlakukan token kayak password. Jangan ditaruh di repo publik atau ikut ke-screenshot pas share layar, soalnya siapa aja yang pegang token itu bisa attach mesinnya pakai akun yang sama dan makan jatah 5 mesin.
 
 ## 2. Update Pro client
 
@@ -37,13 +37,13 @@ Biasanya `pro` udah kepasang di Ubuntu 22.04, tapi update dulu biar dapet versi 
 
 Ada dua cara, pilih salah satu.
 
-**Pakai token.** Ganti `TOKEN_KAMU` sama token dari dashboard:
+**Pakai token.** Ganti `TOKEN` sama token dari dashboard:
 
 ```bash
-sudo pro attach TOKEN_KAMU
+sudo pro attach TOKEN
 ```
 
-**Tanpa copy token.** Enak buat server yang kamu akses lewat SSH:
+**Tanpa copy token.** Enak buat server yang diakses lewat SSH:
 
 ```bash
 sudo pro attach
@@ -76,7 +76,7 @@ sudo apt update
 sudo apt upgrade
 ```
 
-Mau lihat berapa paket di mesin kamu yang dicover ESM:
+Buat lihat berapa paket di mesin yang dicover ESM:
 
 ```bash
 pro security-status
@@ -111,7 +111,7 @@ sudo pro enable usg
 sudo pro disable usg
 ```
 
-Jangan asal nyalain FIPS di laptop atau server biasa. Mesinnya harus reboot ke kernel FIPS, beberapa layanan lain bisa jadi nggak bisa dipakai, dan dokumentasi Ubuntu nggak nyaranin matiin FIPS lagi setelah nyala. Pakai cuma kalau kerjaan kamu emang wajib FIPS.
+Jangan asal nyalain FIPS di laptop atau server biasa. Mesinnya harus reboot ke kernel FIPS, beberapa layanan lain bisa jadi nggak bisa dipakai, dan dokumentasi Ubuntu nggak nyaranin matiin FIPS lagi setelah nyala. Pakai cuma kalau kerjaannya emang wajib FIPS.
 
 ## Lepas Pro dari mesin
 
@@ -125,4 +125,4 @@ Mesin keluar dari langganan, tapi paket yang udah keinstall nggak dihapus. Jalan
 
 - Muncul `Cannot verify certificate of server` dan `Please install "ca-certificates"`: biasanya di image minimal atau container. Jalanin `sudo apt install ca-certificates`, terus ulang perintahnya.
 - `pro attach` gagal karena mesinnya udah ke-attach (misalnya ke token lama): `sudo pro detach` dulu, baru attach lagi.
-- Jatah 5 mesin penuh: jalanin `sudo pro detach` di mesin yang udah nggak kamu pakai, baru attach mesin yang baru.
+- Jatah 5 mesin penuh: jalanin `sudo pro detach` di mesin yang udah nggak dipakai, baru attach mesin yang baru.
