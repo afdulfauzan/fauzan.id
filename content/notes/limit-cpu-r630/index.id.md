@@ -1,5 +1,5 @@
 ---
-title: "Cara Limit CPU dan Matikan Logical Processor di Dell PowerEdge R630"
+title: "Limit CPU dan Matikan Logical Processor di Dell PowerEdge R630"
 date: 2026-12-08T00:00:00+07:00
 description: "Matikan logical processor (SMT) di Dell R630 lewat racadm atau BIOS, plus cara batasi jatah CPU per service dan per VM tanpa reboot."
 tags: ["dell", "server", "linux", "panduan"]
