@@ -10,7 +10,7 @@ Dell R630 itu server generasi ke-13 dengan iDRAC8. Dua slot prosesornya bisa dii
 
 Ada dua cara ngatur CPU di server ini dan dua-duanya beda. Matikan logical processor itu ngutak-atik BIOS, butuh reboot. Batasi jatah CPU itu ngatur dari OS, nggak butuh reboot.
 
-Satu hal yang perlu diklarifikasi duluan, matikan SMT nggak bikin lisensi per-core turun. Microsoft dan Oracle ngitung core fisik, bukan thread. Yang nurunin tagihan itu ngurangin core fisik atau jumlah socket. Yang lo dapet dari matiin SMT itu mitigasi bug side-channel kayak MDS dan TAA, plus power dan suhu turun.
+Matikan SMT nggak bikin lisensi per-core turun. Microsoft dan Oracle ngitung core fisik, bukan thread. Yang nurunin tagihan itu ngurangin core fisik atau jumlah socket. Yang lo dapet dari matiin SMT itu mitigasi bug side-channel kayak MDS dan TAA, plus power dan suhu turun.
 
 ![Dua panel: logical processor enabled satu core berisi dua thread, logical processor disabled satu core berisi satu thread](core.png "Satu core dua thread kalau SMT nyala, satu thread kalau dimatiin.")
 
