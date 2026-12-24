@@ -428,6 +428,10 @@ a {
   container-type: inline-size; /* lets the typed heading size itself to the column */
   padding-block: clamp(3rem, 2rem + 6vw, 6.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
 }
+/* no visible heading (heading: false): the terminal and its cat go up to the top */
+.hero-bare {
+  padding-top: clamp(1rem, 0.5rem + 2vw, 2rem);
+}
 .hero-title {
   margin: 0;
   font-size: var(--text-3xl);

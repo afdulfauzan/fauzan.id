@@ -1,5 +1,5 @@
 {{ define "main" }}
-<section class="wrap hero">
+<section class="wrap hero{{ if eq .Params.heading false }} hero-bare{{ end }}">
   {{- /* heading: false in the front matter hides the heading; the h1 stays for screen readers. */}}
   {{- $show := ne .Params.heading false }}
   {{- $heading := cond $show (.Params.heading | default site.Title) site.Title }}
