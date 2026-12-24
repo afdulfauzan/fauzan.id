@@ -149,19 +149,7 @@
     if (ex) highlight(summary, ex.str, ex.folded, terms);
     else highlight(summary, p.summary || "", p.fSummary, inSummary ? terms : []);
     if (summary.textContent) li.append(summary);
-
-    if (p.tags && p.tags.length) {
-      const ul = el("ul", "tags");
-      for (const tag of p.tags) {
-        const item = el("li");
-        const link = el("a");
-        link.href = tag.url;
-        link.textContent = `#${tag.name}`;
-        item.append(link);
-        ul.append(item);
-      }
-      li.append(ul);
-    }
+    // tags aren't shown in lists (they still count for the search ranking above)
     return li;
   };
 
