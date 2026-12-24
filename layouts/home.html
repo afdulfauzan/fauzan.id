@@ -1,14 +1,18 @@
 {{ define "main" }}
 <section class="wrap hero">
-  {{- $heading := .Params.heading | default site.Title }}
+  {{- /* heading: false in the front matter hides the heading; the h1 stays for screen readers. */}}
+  {{- $show := ne .Params.heading false }}
+  {{- $heading := cond $show (.Params.heading | default site.Title) site.Title }}
   {{- $n := strings.RuneCount $heading }}
-  {{- $typing := le $n 20 }}
+  {{- $typing := and $show (le $n 20) }}
   {{- /* The terminal (front matter "terminal") starts when the heading is done:
        0.35 s + 90 ms a character (see .typing in main.css), then a short pause. */}}
   {{- $term := .Params.terminal }}
   {{- $handoff := cond $typing (add 350 (mul $n 90) 400) 300 }}
   {{- /* Short headings get the typing animation (one line only); long ones stay static and may wrap. */}}
-  {{- if $typing }}
+  {{- if not $show }}
+  <h1 class="visually-hidden">{{ $heading }}</h1>
+  {{- else if $typing }}
   <h1 class="hero-title typing" style="--n: {{ $n }}{{ with $term }}; --handoff: {{ $handoff }}ms{{ end }}"><span class="typed">{{ $heading }}</span><span class="caret{{ with $term }} caret-handoff{{ end }}" aria-hidden="true"></span></h1>
   {{- else }}
   <h1 class="hero-title">{{ $heading }}</h1>

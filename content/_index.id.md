@@ -1,7 +1,7 @@
 ---
 title: "Beranda"
 aliases: ["/id/"]  # alamat lama
-heading: "Hello World!"
+heading: false  # sembunyikan heading di home (sebelumnya "Hello World!")
 description: "Catatan Afdul Fauzan, IT Support dan System Administrator: Linux dan urusan IT sehari-hari."
 terminal:
   title: "root@arch: ~"
