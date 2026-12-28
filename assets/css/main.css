@@ -518,6 +518,12 @@ a {
   position: relative;
   margin-top: calc(var(--cat-w) * 0.69 + 0.75rem); /* room for the cat above the window */
 }
+.term-wrap-bare {
+  margin-top: 0; /* no cat above the window (terminal.cat: false) */
+}
+.hero-title + .term-wrap-bare {
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
 /* the cat (assets/images/cat.png, used as a mask) sits on the top edge of the window,
    right side; its paws hang just over the edge. The ledge in the picture is at 93.3% of its height. */
 .term-cat {

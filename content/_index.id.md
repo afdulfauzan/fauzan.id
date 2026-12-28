@@ -6,6 +6,7 @@ description: "Catatan Afdul Fauzan, IT Support dan System Administrator: Linux d
 terminal:
   title: "root@arch: ~"
   prompt: "root@arch #"
+  cat: false  # sembunyikan kucing di atas terminal
   commands:
     - run: "whoami"
       output: "Afdul Fauzan - **IT Support | System Administrator**"

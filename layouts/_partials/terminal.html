@@ -17,11 +17,15 @@
 {{- $term := .term }}
 {{- $t := .start }}
 {{- $prompt := $term.prompt | default "$" }}
-<div class="term-wrap">
+{{- /* cat: false in the terminal block hides the peeking cat and drops its headroom. */}}
+{{- $showCat := ne $term.cat false }}
+<div class="term-wrap{{ if not $showCat }} term-wrap-bare{{ end }}">
+  {{- if $showCat }}
   {{- /* a cat peeking over the top right corner, drawn in the text colour so it follows
        the theme: the PNG is only used as a mask (see "Home terminal" in main.css) */}}
   {{- with resources.Get "images/cat.png" }}
   <span class="term-cat" aria-hidden="true" style="{{ printf "--cat: url(%s)" (. | fingerprint).RelPermalink | safeCSS }}"></span>
+  {{- end }}
   {{- end }}
 <div class="term">
   <div class="term-bar" aria-hidden="true">
